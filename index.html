@@ -37,7 +37,8 @@
 /* Configuración del catálogo. Añade juegos y cambia portadas/videos aquí.
    youtube: URL de YouTube (normal, Shorts o youtu.be) o ID de 11 caracteres.
    preview: opcional, ruta de un MP4 corto sin sonido para el hover.
-   cover: imagen vertical recomendada 1080x1920. GIF/WebP animado también funciona.
+   Portadas: assets/golup/NOMBRE.webp (nombre del juego en mayúsculas).
+   cover: clave de la portada incrustada de respaldo. WebP animado también funciona.
    published: false oculta un juego. No es necesario modificar el HTML. */
 window.GOLUP_CATALOGO = {
   categories: ["Competencia", "Aventura"],
@@ -82,7 +83,7 @@ const embeddedCovers = {"assets/golup/f1.webp": "data:image/webp;base64,UklGRniC
   else player.append(el('p',null,'Video próximamente.'));
   gameDialog.showModal();
  }
- function card(game){const b=el('button','game');b.type='button';b.setAttribute('aria-label',`Ver video de ${game.name}`);const img=el('img');img.src=embeddedCovers[game.cover] || game.cover;img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.hidden=true);b.append(img,el('span','card-detail'),makePlay(),el('span','game-title',game.name));b.addEventListener('click',()=>openGame(game));
+ function card(game){const b=el('button','game');b.type='button';b.setAttribute('aria-label',`Ver video de ${game.name}`);const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{const fallback=embeddedCovers[game.cover];if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;}else{img.hidden=true;}});img.src=`assets/golup/${encodeURIComponent(game.name.toUpperCase())}.webp`;b.append(img,el('span','card-detail'),makePlay(),el('span','game-title',game.name));b.addEventListener('click',()=>openGame(game));
   if(game.preview&&matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches){b.addEventListener('pointerenter',()=>{if(b.querySelector('video'))return;const v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=game.preview;b.prepend(v);v.play().catch(()=>v.remove());});b.addEventListener('pointerleave',()=>b.querySelector('video')?.remove());}
   return b;}
  const games=cfg.games.filter(g=>g.published!==false);
