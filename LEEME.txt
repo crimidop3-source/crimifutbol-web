@@ -1,3 +1,19 @@
-ACTUALIZACIÓN NEGRO + ROJO
-Descomprime y sube el contenido a GitHub donde está index.html. Reemplaza los archivos coincidentes y conserva el resto. Guarda los cambios y recarga con Ctrl + F5.
-Incluye GOLUP oscuro conservando capturas y videos, portada renovada y logos rojos. No modifica data/, licencias, instaladores ni canales de actualización. No se ha publicado automáticamente.
+GOLUP · CATÁLOGO MINIMALISTA
+
+PUBLICAR EN GITHUB
+1. Haz un respaldo de tu repositorio actual.
+2. Sube el contenido de esta carpeta (no la carpeta contenedora) a la raíz donde está index.html. Reemplaza los archivos coincidentes. Conserva los demás archivos del repositorio: este ZIP es una actualización de interfaz, no un reemplazo de los servicios existentes.
+3. IMPORTANTE: data/site.json es una copia de la versión 1.0.10 del ZIP original. Si ya actualizaste la versión en GitHub, conserva tu data/site.json más reciente y no lo sobrescribas.
+4. Recarga con Ctrl+F5. La descarga apunta directamente a downloadUrl en data/site.json, sin ventana. No se ha publicado automáticamente.
+
+EDITAR JUEGOS
+Abre data/catalogo.js. Cambia cover por la ruta a tu portada (ideal 1080x1920), y youtube por el enlace de tu video/Short. Puedes añadir juegos copiando una línea del arreglo games y asignando un id distinto. published:false oculta el juego. Las categorías vacías no se muestran. preview admite un MP4 opcional corto para reproducir en hover de escritorio; también puedes usar una imagen GIF/WebP animada como cover. Las portadas y los videos iniciales son los recursos del sitio original, no material nuevo.
+
+EDITAR PRECIOS
+En data/catalogo.js completa prices con los valores reales y periodicidad. De momento solo muestra consulta por WhatsApp porque no hay precios confirmados en los archivos.
+
+ACTUALIZAR DESCARGA
+Actualiza data/site.json (version, installerName, downloadUrl, etc.) como en tu sitio anterior. La URL debe apuntar al instalador real y su servidor debe permitir descarga directa. El enlace inicial del HTML queda como respaldo en caso de fallo al cargar el JSON; actualízalo también si cambias de versión. No se empaqueta el instalador.
+
+PRUEBA LOCAL
+Abre index.html para revisar el catálogo; para probar actualizaciones de data/site.json y YouTube utiliza un servidor HTTP local (por ejemplo, python -m http.server 8000 en esta carpeta). YouTube requiere conexión, permiso de incrustación del video y puede no funcionar desde file://.
