@@ -1,10 +1,10 @@
 {
-  "version": "1.0.10",
+  "version": "1.0.12",
   "published": "Disponible para Windows de 64 bits",
-  "installerName": "GOLUP_Setup_1.0.10.exe",
-  "downloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.10/GOLUP_Setup_1.0.10.exe",
-  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.10/GOLUP_Setup_1.0.10.exe",
-  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.10/GOLUP_Setup_1.0.10.exe",
+  "installerName": "GOLUP_Setup_1.0.12.exe",
+  "downloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.12/GOLUP_Setup_1.0.12.exe",
+  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.12/GOLUP_Setup_1.0.12.exe",
+  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.12/GOLUP_Setup_1.0.12.exe",
   "tiktokStudioEnabled": true,
   "whatsapp": "573227339534",
   "brand": "GolUp @CriMiCreator",
@@ -32,12 +32,12 @@
     "titleAccent": "Convertido en juego.",
     "description": "GOLUP convierte tu LIVE en una competencia de fútbol interactiva. Configura tus equipos, elige regalos y transmite con OBS o TikTok LIVE Studio."
   },
-  "versionObs": "1.0.10",
-  "installerObsName": "GOLUP_Setup_1.0.10.exe",
-  "versionTikTokStudio": "1.0.10",
-  "installerTikTokStudioName": "GOLUP_Setup_1.0.10.exe",
-  "build": 1010,
-  "releaseUrl": "https://github.com/crimidop3-source/golup-updates/releases/tag/v1.0.10",
-  "sha256Url": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.10/SHA256_GOLUP_1_0_10.txt",
-  "downloadSize": "457 MB"
+  "versionObs": "1.0.12",
+  "installerObsName": "GOLUP_Setup_1.0.12.exe",
+  "versionTikTokStudio": "1.0.12",
+  "installerTikTokStudioName": "GOLUP_Setup_1.0.12.exe",
+  "build": 1012,
+  "releaseUrl": "https://github.com/crimidop3-source/golup-updates/releases/tag/v1.0.12",
+  "sha256Url": "https://github.com/crimidop3-source/golup-updates/releases/expanded_assets/v1.0.12",
+  "downloadSize": "452 MB"
 }
