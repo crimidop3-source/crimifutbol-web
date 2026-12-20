@@ -54,7 +54,7 @@ h1,h2{font:italic 1000 clamp(1.65rem,2.55vw,2.45rem)/1.08 "Arial Black","Bahnsch
 .play{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:clamp(40px,3.35vw,54px);aspect-ratio:1;justify-content:center;border-radius:50%;z-index:1;background:#09090dd9;backdrop-filter:blur(8px);border:1px solid #ffffff87;box-shadow:0 4px 12px #0008;transition:background .18s}
 .play svg{fill:white;stroke:none;margin-right:2px;width:46%;height:46%}
 .buyGame{gap:6px;padding:13px 3px;min-height:46px;color:#f3f3f7;background:linear-gradient(150deg,#202027,#141419);border-top:1px solid #ffffff16;font-size:.875rem;white-space:nowrap}
-.buyGame span{color:#ff8495;margin-left:2px}
+.buyGame span{color:#ff7286;margin-left:2px}
 .buyGame svg{width:17px;height:17px}
 .buyGame:hover,.buyGame:focus-visible{background:#491121}
 .game :focus-visible{outline-offset:-4px}
@@ -65,25 +65,31 @@ label{gap:12px;color:var(--low);font-size:.9rem;font-weight:600}
 select{width:100%;appearance:none;padding:11px 40px 11px 15px;border-radius:10px;background:#18181f;border:1px solid #403d47;color:white;font-weight:700}
 .select:after{content:'';position:absolute;right:16px;top:39%;width:6px;height:6px;border:solid #ddd;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
-.blue{--accent:#6cacff;--tint:#16335f;--edge:#304972}
-.purple{--accent:#c195ff;--tint:#41216e;--edge:#5a3987}
-.red,#benefits{--accent:#ff667d;--tint:#66182b;--edge:#823043}
-.green{--accent:#58dfa9;--tint:#0f4836;--edge:#24634c}
-.offers article{display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse 110% 80% at 98% -30%,var(--tint),transparent),linear-gradient(160deg,#1a1b22,#101116 75%);border:1px solid var(--edge);padding:clamp(16px,1.65vw,26px);border-radius:17px}
-.offers article:before{content:'';position:absolute;top:0;left:7%;width:45%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-h3{gap:10px;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.02em;line-height:1.18}
-h3 svg{width:36px;height:36px;color:var(--accent);background:var(--tint);border-radius:10px;padding:7px}
-.money{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:18px 0 16px;padding-bottom:17px;border-bottom:1px solid #ffffff18;font-size:clamp(2.15rem,3vw,3.15rem);line-height:1;font-weight:850;letter-spacing:-.045em}
-.money span{font-size:1rem;color:var(--accent);letter-spacing:0}
-.money small{font-size:.875rem;color:var(--low);font-weight:500;letter-spacing:0}
-.free small{color:var(--accent);font-weight:700}
+
+.new-label{position:absolute;z-index:2;top:0;left:0;padding:6px 15px 6px 10px;color:#032916;font:italic 1000 .82rem/1 Arial,sans-serif;letter-spacing:.055em;background:linear-gradient(115deg,#7bffad,#15ee85);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);box-shadow:inset 0 1px 0 #d1ffe7}
+.offers article{--accent:#ff5368;--edge:#76303d;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,1.6vw,26px);border:1px solid transparent;border-radius:17px;background:linear-gradient(161deg,#1e1e24 0%,#121318 43%,#0e0e13 100%) padding-box,linear-gradient(136deg,#6b5159,#3f333b 23%,#2c292e 63%,#772536) border-box;box-shadow:inset 0 1px #ffffff09,0 12px 25px #0004;transition:box-shadow .2s,transform .2s}
+.offers article:before{content:'';position:absolute;z-index:-1;top:0;left:0;right:0;height:135px;background:linear-gradient(124deg,transparent 0 66%,#fc153309 66% 71%,transparent 71% 74%,#ff15380e 74% 82%,transparent 82%),radial-gradient(ellipse at right top,#8c162524,transparent 66%);mask-image:linear-gradient(#000,transparent)}
+.offers article:after{content:'';position:absolute;top:0;left:7%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#f52a46,#fe7284,transparent);filter:drop-shadow(0 0 4px #ff0038)}
+.offers .agency{background:radial-gradient(ellipse at 0 0,#581220aa,transparent 65%) padding-box,linear-gradient(150deg,#211016,#0e0e12 80%) padding-box,linear-gradient(135deg,#ff5267,#ac1a33 40%,#631530 75%,#e02343) border-box;box-shadow:inset 0 1px #ff738522,0 8px 30px #e7032410}
+.offers .agency:before{opacity:1;background:linear-gradient(124deg,transparent 0 66%,#fc153321 66% 71%,transparent 71% 74%,#ff153826 74% 82%,transparent 82%)}
+h3{gap:10px;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.16;letter-spacing:-.02em}
+h3 svg{width:36px;height:36px;color:#ff5368;background:linear-gradient(135deg,#3d1520,#180d12);border:1px solid #873043;border-radius:10px;padding:7px;box-shadow:inset 0 1px #ffffff0d}
+.agency h3 svg{color:white;background:linear-gradient(135deg,#fa2a49,#9c0824);border-color:#ff5167}
+.money{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:18px 0 16px;padding-bottom:17px;border-bottom:1px solid #ffffff18;font-size:clamp(2.15rem,3.2vw,3.15rem);line-height:1;font-weight:900;font-style:italic;letter-spacing:-.045em}
+.money span{font-size:1rem;color:#ff526a;letter-spacing:0;font-style:normal}
+.money small{font-size:.9rem;color:#d6d4db;font-weight:500;letter-spacing:0;font-style:normal}
+.free small{color:#ff8494;font-weight:700}
+#benefits,#picker{--accent:#ff647b;--edge:#953145}
+@media(hover:hover){.offers article:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #a22739,0 8px 26px #0006}}
+@media(max-width:1120px){.new-label{font-size:.75rem;padding:5px 12px 5px 7px}}
 ul{list-style:none;padding:0;color:#d1d1db;font-size:1rem;line-height:1.42;margin-bottom:18px}
 li{position:relative;padding-left:23px}
 li+li{margin-top:10px}
 li:before{content:"";position:absolute;left:2px;top:.32em;width:5px;height:10px;transform:rotate(45deg);border:solid var(--accent);border-width:0 2px 2px 0}
 li strong{color:#fff}
-.more{font-size:.9rem;font-weight:650;color:var(--accent);align-self:flex-start;margin:-4px 0 18px;text-align:left;text-decoration:underline;text-underline-offset:4px}
-.cta{gap:8px;border-radius:10px;min-height:46px;padding:12px 7px;border:1px solid var(--edge);background:var(--tint);color:white;margin-top:auto;text-align:center}
+.more{font-size:.9rem;font-weight:650;color:#ff8495;align-self:flex-start;margin:-4px 0 18px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.cta{gap:8px;border-radius:10px;min-height:46px;padding:12px 7px;border:1px solid var(--edge);background:linear-gradient(#36151e,#210f15);color:white;margin-top:auto;text-align:center;box-shadow:inset 0 1px #ffffff0c}
+.agency .cta,#join,.offers article .cta:hover{background:linear-gradient(#e82340,#ae0a28);border-color:#f33852;box-shadow:inset 0 1px #ffffff29,0 3px 14px #ee18321e}
 .cta:hover,#choices a:hover{filter:brightness(1.22);border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:23px 0 34px;margin-top:36px;color:#b1afb9;font-size:.9rem}
 footer strong{color:#f4f3f8}
@@ -103,7 +109,7 @@ iframe{width:100%;height:100%;border:0}
 #picker p{color:var(--low);line-height:1.45;margin:0 0 14px}
 #choices{display:grid;gap:8px}
 #choices a{padding:14px;border-radius:10px;background:#1e2029;border:1px solid #373644;font-weight:700}
-#choices strong{color:#6ce6b9}
+#choices strong{color:#ff8191}
 @media(max-width:1120px){.shell{width:94%}.buyGame svg{display:none}.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offers article{padding:22px}.nav-item{padding:10px}.money{font-size:2.5rem}}
 @media(max-width:960px){#catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.buyGame svg{display:block}.nav-item{gap:5px;font-size:.875rem;padding:9px}.nav-item svg{display:none}.brand{font-size:1.65rem;gap:7px}.brand img{width:40px;height:40px}}
 @media(max-width:760px){:root{--offset:136px}.bar{flex-direction:column;gap:11px;padding:13px 0 10px}.brand{align-self:center}.brand small{display:none}nav{width:100%;display:grid;gap:5px;grid-template-columns:repeat(5,1fr)}.nav-item{flex-direction:column;padding:7px 1px;font-size:.8125rem;min-width:0;min-height:48px}.nav-item svg{display:block;width:17px;height:17px}.row{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:16px}#juegos{padding-top:22px}#precios{padding-top:34px;scroll-margin-top:-18px}label{justify-content:space-between;width:100%}.filters{width:100%}.filters button{padding:10px 4px;flex:1}.offers article{padding:16px}footer{flex-direction:column;text-align:center;gap:10px}#external{width:100%;text-align:center;padding-block:6px}.options{justify-content:center}.options .cta,.options .soft{padding-inline:9px;flex:auto}.options .cta{background:#bb1830}dialog{padding:13px}.top{margin-bottom:10px}}
@@ -136,31 +142,31 @@ iframe{width:100%;height:100%;border:0}
 <div class="row"><h2 id="plans">Planes y precios</h2>
 <label for="interest">Juego de interés <span class="select"><select id="interest"><option value="">Todos los juegos</option></select></span></label></div>
 <div class="offers">
-<article class="blue">
-<h3><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Acceso normal</h3>
-<div class="money">15 <span>USD</span><small class="period"></small></div>
-<ul><li>Todos los juegos existentes.</li><li>Los nuevos juegos se habilitan <strong>30 días después</strong> de su estreno.</li></ul>
-<a class="cta" id="normal" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Comprar plan normal</a>
-</article>
-<article class="purple">
-<h3><svg viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8z"/></svg>Acceso anticipado</h3>
-<div class="money">30 <span>USD</span><small class="period"></small></div>
-<ul><li>Todos los juegos de GOLUP.</li><li>Cada lanzamiento disponible <strong>desde el primer día</strong>, sin esperas.</li></ul>
-<a class="cta" id="early" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Comprar plan anticipado</a>
-</article>
-<article class="red">
+<article class="agency">
 <h3><svg viewBox="0 0 24 24"><path d="M4 17 2 6l6 5 4-8 4 8 6-5-2 11zM5 21h14"/></svg>CRIMI CREATOR</h3>
 <div class="money free">Gratis <small>de por vida</small></div>
 <ul><li>Para miembros de la agencia.</li><li>Todos los juegos y estrenos <strong>desde el primer día.</strong></li></ul>
 <button class="more" id="memberInfo">Ver todos los beneficios</button>
 <a class="cta" id="member" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Solicitar acceso</a>
 </article>
-<article class="green">
+<article class="individual">
 <h3><svg viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg>Compra individual</h3>
 <div class="money" aria-live="polite"><small id="from">Desde</small> <b id="amount">15</b> <span>USD</span></div>
-<ul><li><strong>Un solo pago de por vida</strong>, sin mensualidades.</li><li id="explain">15 USD por juego. GOLLAST y GOLDUEL cuestan 25 USD cada uno e incluyen dos modos.</li></ul>
+<ul><li><strong>Un pago único</strong> y acceso de por vida.</li><li id="explain">GOLLAST y GOLDUEL incluyen dos modos y cuestan 25 USD cada uno. Los demás, 15 USD.</li></ul>
 <button class="cta" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Elegir y comprar</button>
 <a class="cta" id="single" hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg><span>Comprar juego</span></a>
+</article>
+<article class="standard">
+<h3><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Acceso normal</h3>
+<div class="money">15 <span>USD</span><small class="period"></small></div>
+<ul><li>Todos los juegos existentes.</li><li>Nuevos juegos <strong>30 días después</strong> del estreno.</li></ul>
+<a class="cta" id="normal" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Comprar plan normal</a>
+</article>
+<article class="early">
+<h3><svg viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8z"/></svg>Acceso anticipado</h3>
+<div class="money">30 <span>USD</span><small class="period"></small></div>
+<ul><li>Todos los juegos de GOLUP.</li><li>Nuevos juegos <strong>desde el primer día</strong>, sin esperas.</li></ul>
+<a class="cta" id="early" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 16.5A9.5 9.5 0 0 0 7 3.7 9.5 9.5 0 0 0 3.6 17L2 22l5.2-1.4A9.5 9.5 0 0 0 20.5 16.5Z"/><path d="M8 7c-2 1 0 5 2 7s5 3 6 1l-2-2-1.5 1c-2-1-3-2-4-4l1-1.5L8 7Z"/></svg>Comprar plan anticipado</a>
 </article>
 </div>
 </section>
@@ -190,12 +196,12 @@ document.addEventListener("DOMContentLoaded", () => {
 // Catálogo. Portadas en assets/golup/ con nombre en mayúsculas y espacios como guiones bajos.
 // video admite el ID, un enlace de YouTube o un Short.
 const games=[
+ {name:'BALL RUSH', type:'GOLPLAY', isNew:true, price:15, video:'https://www.youtube.com/watch?v=wT2ZBLb-eDc'},
  {name:'GOLKING', type:'Competencia', price:15, video:'EWLmiXXbcSM'},
  {name:'GOLTOP', type:'Competencia', price:15, video:'6Eh0iCHk86Q'},
  {name:'GOLLAST', type:'Competencia', price:25, video:'3UF-5qebiVc'},
  {name:'GOLDUEL', type:'Competencia', price:25, video:'CkmxtI_lWVM'},
- {name:'GOLWAR', type:'Competencia', price:15, video:'R1mmYmSo9gc'},
- {name:'BALL RUSH', type:'GOLPLAY', price:15, video:'https://www.youtube.com/watch?v=wT2ZBLb-eDc'}
+ {name:'GOLWAR', type:'Competencia', price:15, video:'R1mmYmSo9gc'}
 ];
 const period=' al mes';
 let phone='573227339534';
@@ -217,7 +223,7 @@ function refresh(){
  $('single').hidden=!g;
  $('from').hidden=!!g;
  $('amount').textContent=g?g.price:15;
- $('explain').textContent=!g?'15 USD por juego. GOLLAST y GOLDUEL cuestan 25 USD cada uno e incluyen dos modos.':(g.price===25?g.name+' incluye dos modos de juego.':'Juego elegido: '+g.name+'.');
+ $('explain').textContent=!g?'GOLLAST y GOLDUEL incluyen dos modos y cuestan 25 USD cada uno. Los demás, 15 USD.':(g.price===25?g.name+' incluye dos modos de juego.':'Juego elegido: '+g.name+'.');
  if(g){$('single').href=singleUrl(g);$('single').querySelector('span').textContent='Comprar '+g.name;}
  for(const {game,buy,option} of entries){buy.href=option.href=singleUrl(game)}
  if(playing)$('buyVideo').href=singleUrl(playing);
@@ -255,7 +261,12 @@ for(const game of games){
  const item=$('card').content.firstElementChild.cloneNode(true);
  const img=item.querySelector('img'), poster=item.querySelector('.poster'),buy=item.querySelector('.buyGame');
  const key=game.name.toUpperCase().replace(/\s+/g,'_');
- poster.setAttribute('aria-label','Ver tutorial de '+gameLabel(game));
+ poster.setAttribute('aria-label','Ver tutorial de '+gameLabel(game)+(game.isNew?' · Nuevo':''));
+ if(game.isNew){
+  const badge=document.createElement('span');
+  badge.className='new-label';badge.textContent='NEW';badge.setAttribute('aria-hidden','true');
+  poster.append(badge);
+ }
  poster.title='Ver tutorial de '+game.name;
  poster.onclick=()=>showVideo(game);
  img.addEventListener('error',()=>{if(covers[key])img.src=covers[key];else{img.hidden=true;poster.prepend(game.name)}},{once:true});
