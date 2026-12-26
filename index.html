@@ -135,7 +135,21 @@ iframe{width:100%;height:100%;border:0}
 @container (max-width:158px){.buyGame svg{display:none}.buyGame{gap:4px;font-size:clamp(12px,9.7cqi,14px)}}
 #catalog .details{bottom:3%;font-size:12px;min-height:28px;padding:5px 12px}
 </style>
-<link rel="stylesheet" href="rec.css"></head>
+<link rel="stylesheet" href="rec.css"><style>
+.rec-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0 9px 15px}
+.rec-actions .rec-link{display:flex;align-items:center;justify-content:center;flex:1 1 108px;border:1px solid #ffffff24;border-radius:24px;min-height:36px;padding:6px 7px;white-space:nowrap;font:900 13px/1.15 Nunito,"Segoe UI",sans-serif;color:#fff3df;background:linear-gradient(#fa4933,#bf2013);box-shadow:inset 0 2px 2px #fff3,0 3px #74170d,0 5px 8px #0005;text-decoration:none;cursor:pointer}
+.rec-actions .rec-link:last-child{color:#411f14;background:linear-gradient(#ffedd3,#efbf94);box-shadow:inset 0 2px 2px #fff6,0 3px #a36944,0 5px 8px #0005}
+.rec-actions .rec-link:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.rec-actions .rec-link:focus-visible{outline:3px solid #ffbd51;outline-offset:2px}
+.rec-actions .rec-link:active{transform:translateY(2px)}
+
+#tutorial.vertical{width:min(94vw,490px);min-width:0}
+#tutorial.vertical #player{aspect-ratio:9/16;width:min(100%,calc((100dvh - 220px)*9/16));margin:auto}
+#tutorial.vertical .options{flex-wrap:wrap;justify-content:center}
+#player iframe{width:100%;height:100%;border:0}
+.game .poster{padding-bottom:6%}
+@container(max-width:135px){.rec-actions .rec-link{font-size:11px;padding-inline:2px}}
+</style></head>
 <body>
 <a class="skip" href="#juegos">Ir al catálogo</a>
 <header><div class="shell bar">
@@ -230,14 +244,14 @@ document.addEventListener("DOMContentLoaded", () => {
 // Catálogo. Portadas en assets/golup/ con nombre en mayúsculas y espacios como guiones bajos.
 // video admite el ID, un enlace de YouTube o un Short.
 const games=[
- {name:'GOLLEAGUE',type:'Fútbol',isNew:true,price:15,description:'Sigue la clasificación ronda a ronda. Los equipos que avanzan se enfrentan en cuartos, semifinales y una gran final por el título.',headline:'Liga y finales'},
- {name:'GIFT RUSH',type:'De temporada',isNew:true,price:15,description:'Santa y sus duendes se enfrentan al Rey de la Escarcha. Tu comunidad puede ayudar al trineo o congelar su avance en este duelo navideño.',headline:'Duelo navideño'},
- {name:'BALL RUSH', type:'Otros', isNew:false, price:15, video:'https://www.youtube.com/watch?v=wT2ZBLb-eDc'},
- {name:'GOLKING', type:'Fútbol', price:15, video:'EWLmiXXbcSM'},
- {name:'GOLTOP', type:'Fútbol', price:15, video:'6Eh0iCHk86Q'},
- {name:'GOLLAST', type:'Fútbol', price:25, video:'3UF-5qebiVc'},
- {name:'GOLDUEL', type:'Fútbol', price:25, video:'CkmxtI_lWVM'},
- {name:'GOLWAR', type:'Fútbol', price:15, video:'R1mmYmSo9gc'}
+ {name:'GOLLEAGUE',type:'Fútbol',isNew:true,price:15,description:'Sigue la clasificación ronda a ronda. Los equipos que avanzan se enfrentan en cuartos, semifinales y una gran final por el título.',headline:'Liga y finales', short:'R4lSXxBrDS0', video:'MsZAXTegLLs'},
+ {name:'GIFT RUSH',type:'De temporada',isNew:true,price:15,description:'Santa y sus duendes se enfrentan al Rey de la Escarcha. Tu comunidad puede ayudar al trineo o congelar su avance en este duelo navideño.',headline:'Duelo navideño', short:'x-3bq0NYsuw', video:'-dtv75fnmxE'},
+ {name:'BALL RUSH', type:'Otros', isNew:false, price:15, short:'yS8_BAj8ljM', video:'1A4XfFIB1Ik'},
+ {name:'GOLKING', type:'Fútbol', price:15, short:'Mq86J4xfMPk', video:'FcrVKWcE5zM'},
+ {name:'GOLTOP', type:'Fútbol', price:15, short:'3cHA4dbumq0', video:'MMTh1OfFu9o'},
+ {name:'GOLLAST', type:'Fútbol', price:25, short:'nKWe5Y2I0IY', video:'pT9w1Ke9M6U'},
+ {name:'GOLDUEL', type:'Fútbol', price:25, short:'2N6fKPGS_xU', video:'u_ZI9d6XiK0'},
+ {name:'GOLWAR', type:'Fútbol', price:15, short:'lfWT4bI53Pg', video:'NL9UJ-b2SMo'}
 ];
 const period=' al mes';
 let phone='573227339534';
@@ -264,34 +278,22 @@ function refresh(){
  for(const {game,option} of entries)option.href=singleUrl(game)
  if(playing)$('buyVideo').href=singleUrl(playing);
 }
-function videoId(raw){
- if(/^[\w-]{11}$/.test(raw))return raw;
- try {const u=new URL(raw),id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop(); return /^[\w-]{11}$/.test(id)?id:'';}catch{return ''}
-}
-function showVideo(g){
- const id=videoId(g.video);
+function showVideo(g,tutorial){
+ const id=tutorial?g.video:g.short;
  playing=g;
- $('gameTitle').textContent=gameLabel(g);
- $('external').hidden=!id;
+ modal.classList.toggle('vertical',!tutorial);
+ $('gameTitle').textContent=(tutorial?'Tutorial · ':'')+g.name;
+ $('external').hidden=false;
+ $('external').href='https://www.youtube.com/'+(tutorial?'watch?v=':'shorts/')+id;
  $('buyVideo').href=singleUrl(g);
  $('buyVideo').querySelector('span').textContent='Comprar · '+g.price+' USD';
- player.classList.toggle('profile',!id);player.replaceChildren();
- if(id){
-  $('external').href='https://www.youtube.com/watch?v='+id;
-  const frame=document.createElement('iframe');
-  frame.title='Tutorial de '+g.name;
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
-  if(g.name==='BALL RUSH'){
-   const watch=document.createElement('button');watch.className='watch';watch.innerHTML='<img src="assets/rec/ball.webp" alt="Portada de BALL RUSH"><span>▶ Ver tutorial</span>';watch.onclick=()=>player.replaceChildren(frame);player.append(watch)
-  }else player.append(frame);
- }else{
- const cover=document.createElement('img');cover.src='assets/golup/'+g.name.replaceAll(' ','_')+'.webp';cover.alt=g.name;
- const text=document.createElement('div'),tag=document.createElement('strong'),title=document.createElement('h3'),desc=document.createElement('p');
- tag.textContent=g.type.toUpperCase();title.textContent=g.headline;desc.textContent=g.description;text.append(tag,title,desc);player.append(cover,text)
- }
+ const frame=document.createElement('iframe');
+ frame.title=(tutorial?'Tutorial de ':'Presentación de ')+g.name;
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ frame.allowFullscreen=true;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+ player.replaceChildren(frame);
  modal.showModal();
 }
 function showPlans(){
@@ -305,15 +307,19 @@ for(const game of games){
  poster.querySelector('.name').textContent=game.name;
  const toy=poster.querySelector('.toy');
  toy.style.backgroundPosition=(index%4*100/3)+'% '+(index<4?0:100)+'%';
- poster.setAttribute('aria-label','Descubrir '+game.name);
- const hasTutorial=!!videoId(game.video);
- const hint=document.createElement('span');
- hint.className='hint'+(hasTutorial?' tutorial':'');
- hint.setAttribute('aria-hidden','true');
- hint.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5c.4 3-2.7 4-4.5 2L15 16H9l-2.5 3C4.7 21 1.6 20 2 17l1-5c1-4 2-6 5-6Z"/><path d="M6 11h4M8 9v4M15 12h.2M18 10h.2"/></svg>'+(hasTutorial?'<span class="playDot"></span>Tutorial':'Ver juego');
- poster.append(hint);
- poster.setAttribute('aria-label',(hasTutorial?'Ver video tutorial de ':'Descubrir ')+game.name);
- poster.onclick=()=>showVideo(game);
+ poster.setAttribute('aria-label','Ver juego · '+game.name);
+ poster.onclick=()=>showVideo(game,false);
+ const actions=document.createElement('div');
+ actions.className='rec-actions';
+ for(const tutorial of [false,true]){
+  const button=document.createElement('button');
+  button.type='button';button.className='rec-link';
+  button.textContent=tutorial?'Ver tutorial':'Ver juego';
+  button.setAttribute('aria-label',button.textContent+' · '+game.name);
+  button.onclick=()=>showVideo(game,tutorial);
+  actions.append(button);
+ }
+ item.append(actions);
  store.append(item);menu.add(new Option(game.name,game.name));
  const option=document.createElement('a');option.target='_blank';option.rel='noopener noreferrer';
  const cost=document.createElement('strong');cost.textContent=game.price+' USD';option.append(game.name,cost);
