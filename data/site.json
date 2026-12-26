@@ -3,8 +3,8 @@
   "published": "Disponible para Windows de 64 bits",
   "installerName": "GOLUP_Web_1.0.17.exe",
   "downloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
-  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Setup_1.0.17.exe",
-  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Setup_1.0.17.exe",
+  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
+  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
   "tiktokStudioEnabled": true,
   "whatsapp": "573227339534",
   "brand": "GolUp @CriMiCreator",
@@ -25,15 +25,12 @@
     "description": "GOLUP convierte tu LIVE en una competencia de fútbol interactiva. Configura tus equipos, elige regalos y transmite con OBS o TikTok LIVE Studio."
   },
   "versionObs": "1.0.17",
-  "installerObsName": "GOLUP_Setup_1.0.17.exe",
+  "installerObsName": "GOLUP_Web_1.0.17.exe",
   "versionTikTokStudio": "1.0.17",
-  "installerTikTokStudioName": "GOLUP_Setup_1.0.17.exe",
+  "installerTikTokStudioName": "GOLUP_Web_1.0.17.exe",
   "build": 1017,
   "releaseUrl": "https://github.com/crimidop3-source/golup-updates/releases/tag/v1.0.17",
   "sha256Url": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/SHA256_GOLUP_1_0_17.txt",
   "downloadSize": "2,6 MB",
-  "sha256": "9c618585f1f46e147ffbcf57cbedb95cddc10f145df2e7f7eaea6975f69dd656",
-  "offlineDownloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Setup_1.0.17.exe",
-  "offlineSize": "908 MB",
-  "offlineSha256": "375a7cfdfb25dc44fb405b3e515e37b63145c872758eb53bf7a0bcf264717dd8"
+  "sha256": "9c618585f1f46e147ffbcf57cbedb95cddc10f145df2e7f7eaea6975f69dd656"
 }
