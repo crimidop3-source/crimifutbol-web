@@ -1,21 +1,21 @@
 {
-  "version": "1.0.17",
+  "version": "1.1",
   "published": "Disponible para Windows de 64 bits",
-  "installerName": "GOLUP_Web_1.0.17.exe",
-  "downloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
-  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
-  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/GOLUP_Web_1.0.17.exe",
+  "installerName": "GOLUP_Web_1.1.exe",
+  "downloadUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.1/GOLUP_Web_1.1.exe",
+  "downloadObsUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.1/GOLUP_Web_1.1.exe",
+  "downloadTikTokStudioUrl": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.1/GOLUP_Web_1.1.exe",
   "tiktokStudioEnabled": true,
   "whatsapp": "573227339534",
   "brand": "GolUp @CriMiCreator",
   "changelog": [
     {
-      "title": "Recuperar la versión anterior",
-      "text": "Después de actualizar desde el juego, usa Versión anterior si tienes un respaldo válido."
+      "title": "Instalación de GOLUP 1.1",
+      "text": "Guarda una copia de la carpeta del juego y desinstala la versión anterior antes de instalar la 1.1."
     },
     {
-      "title": "Recuperación desde Windows",
-      "text": "Si GOLUP no abre, busca RECUPERAR.cmd en la carpeta GolupUpdateV3."
+      "title": "GOLDUEL y GOLWAR",
+      "text": "Nueva presentación, podio y avance de ronda automático o manual."
     }
   ],
   "home": {
@@ -24,13 +24,13 @@
     "titleAccent": "Convertido en juego.",
     "description": "GOLUP convierte tu LIVE en una competencia de fútbol interactiva. Configura tus equipos, elige regalos y transmite con OBS o TikTok LIVE Studio."
   },
-  "versionObs": "1.0.17",
-  "installerObsName": "GOLUP_Web_1.0.17.exe",
-  "versionTikTokStudio": "1.0.17",
-  "installerTikTokStudioName": "GOLUP_Web_1.0.17.exe",
-  "build": 1017,
-  "releaseUrl": "https://github.com/crimidop3-source/golup-updates/releases/tag/v1.0.17",
-  "sha256Url": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.0.17/SHA256_GOLUP_1_0_17.txt",
+  "versionObs": "1.1",
+  "installerObsName": "GOLUP_Web_1.1.exe",
+  "versionTikTokStudio": "1.1",
+  "installerTikTokStudioName": "GOLUP_Web_1.1.exe",
+  "build": 1100,
+  "releaseUrl": "https://github.com/crimidop3-source/golup-updates/releases/tag/v1.1",
+  "sha256Url": "https://github.com/crimidop3-source/golup-updates/releases/download/v1.1/SHA256_GOLUP_1_1.txt",
   "downloadSize": "2,6 MB",
-  "sha256": "9c618585f1f46e147ffbcf57cbedb95cddc10f145df2e7f7eaea6975f69dd656"
+  "sha256": "5aa28424f1cf54b7c4297eb7c22ff6aab6a056cc9b714f63ec69f029e1d8e802"
 }
