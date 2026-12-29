@@ -149,6 +149,15 @@ iframe{width:100%;height:100%;border:0}
 #player iframe{width:100%;height:100%;border:0}
 .game .poster{padding-bottom:6%}
 @container(max-width:135px){.rec-actions .rec-link{font-size:11px;padding-inline:2px}}
+
+@media(min-width:1111px){#catalog{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1110px){#catalog{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.school-cover{position:relative;display:block;width:100%;overflow:hidden;padding:0;aspect-ratio:9/16;border:1px solid #a37853;border-radius:18px;background:#17111b;cursor:pointer;container-type:inline-size}
+.school-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.school-cover:hover img,.school-cover:focus-visible img{filter:none}
+.school-cover b{position:absolute;left:-9%;width:118%;top:30%;transform:rotate(-7deg);padding:4.1% 0;line-height:1.15;white-space:nowrap;font:1000 7.1cqw/1.16 "Arial Black",Arial,sans-serif!important;letter-spacing:.01em;background:linear-gradient(#ffdb67,#ffae24);color:#271827!important;text-shadow:0 1px #ffe1a6!important;box-shadow:0 4px 9px #220b00aa,inset 0 2px #fff4af,inset 0 -3px #cc640d}.school-cover b:before,.school-cover b:after{content:"";position:absolute;inset:5% 0 auto;height:10%;background:repeating-linear-gradient(120deg,#231a27 0 8px,transparent 8px 16px)}.school-cover b:after{top:auto;bottom:6%}
+.school-card .rec-actions{padding:8px 6px 12px;gap:7px}
+.school-date{width:100%;font:800 clamp(10px,8.6cqw,13px)/1.25 "Segoe UI",sans-serif;text-align:center;color:#ffdfa9}
 </style></head>
 <body>
 <a class="skip" href="#juegos">Ir al catálogo</a>
@@ -173,9 +182,9 @@ iframe{width:100%;height:100%;border:0}
 <img src="assets/rec/robot.webp" width="1200" height="800" alt="Robot de REC con mando, balón y trofeo de plastilina" fetchpriority="high">
 </section>
 <section id="juegos" aria-labelledby="title">
-<div class="row"><h2 id="title">Juegos <span id="total" aria-live="polite">8</span></h2>
+<div class="row"><h2 id="title">Juegos <span id="total" aria-live="polite">9</span></h2>
 <div class="filters" role="group" aria-label="Filtrar juegos"><button aria-pressed="true" data-kind="Todos">Todos</button><button aria-pressed="false" data-kind="Fútbol">Fútbol</button><button aria-pressed="false" data-kind="De temporada">De temporada</button><button aria-pressed="false" data-kind="Otros">Otros</button></div></div>
-<div id="catalog" aria-label="Juegos disponibles"></div><div id="empty" hidden role="status">Todavía no hay juegos en esta categoría. <button type="button">Ver todos</button></div>
+<div id="catalog" aria-label="Catálogo de juegos"></div><div id="empty" hidden role="status">Todavía no hay juegos en esta categoría. <button type="button">Ver todos</button></div>
 <noscript>Activa JavaScript para ver los juegos y consultar el acceso.</noscript>
 </section>
 
@@ -205,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Catálogo. Portadas en assets/golup/ con nombre en mayúsculas y espacios como guiones bajos.
 // video admite el ID, un enlace de YouTube o un Short.
 const games=[
+ {name:'SCHOOL RUSH',type:'De temporada',trailer:true,short:'k4UE7AgMJME'},
  {name:'GOLLEAGUE',type:'Fútbol',isNew:true,description:'Sigue la clasificación ronda a ronda. Los equipos que avanzan se enfrentan en cuartos, semifinales y una gran final por el título.',headline:'Liga y finales', short:'R4lSXxBrDS0', video:'MsZAXTegLLs'},
  {name:'GIFT RUSH',type:'De temporada',isNew:true,description:'Santa y sus duendes se enfrentan al Rey de la Escarcha. Tu comunidad puede ayudar al trineo o congelar su avance en este duelo navideño.',headline:'Duelo navideño', short:'x-3bq0NYsuw', video:'-dtv75fnmxE'},
  {name:'BALL RUSH', type:'Otros', isNew:false, short:'yS8_BAj8ljM', video:'1A4XfFIB1Ik'},
@@ -227,7 +237,7 @@ function showVideo(g,tutorial){
  const id=tutorial?g.video:g.short;
  playing=g;
  modal.classList.toggle('vertical',!tutorial);
- $('gameTitle').textContent=(tutorial?'Tutorial · ':'')+g.name;
+ $('gameTitle').textContent=(g.trailer?'Tráiler · ':tutorial?'Tutorial · ':'')+g.name;
  $('external').hidden=false;
  $('external').href='https://www.youtube.com/'+(tutorial?'watch?v=':'shorts/')+id;
 
@@ -243,18 +253,31 @@ function showVideo(g,tutorial){
 
 for(const game of games){
  const item=$('card').content.firstElementChild.cloneNode(true);
- const poster=item.querySelector('.poster'),index=games.indexOf(game);
+ const poster=item.querySelector('.poster'),index=games.indexOf(game)-1;
+ if(game.trailer){
+  item.classList.add('school-card');
+  poster.className='school-cover';
+  poster.innerHTML='<img src="assets/golup/school-rush.webp" alt="SCHOOL RUSH"><b>EN CONSTRUCCIÓN</b>';
+  poster.setAttribute('aria-label','Ver tráiler de SCHOOL RUSH');
+ }else{
  poster.querySelector('.name').textContent=game.name;
  const toy=poster.querySelector('.toy');
  toy.style.backgroundPosition=(index%4*100/3)+'% '+(index<4?0:100)+'%';
  poster.setAttribute('aria-label','Ver juego · '+game.name);
+ }
  poster.onclick=()=>showVideo(game,false);
  const actions=document.createElement('div');
  actions.className='rec-actions';
- for(const tutorial of [false,true]){
+ if(game.trailer){
+  const date=document.createElement('time');
+  date.className='school-date';date.dateTime='2027-01-07';
+  date.innerHTML='Estreno<br>7 ene 2027';
+  actions.append(date);
+ }
+ for(const tutorial of (game.trailer?[false]:[false,true])){
   const button=document.createElement('button');
   button.type='button';button.className='rec-link';
-  button.textContent=tutorial?'Ver tutorial':'Ver juego';
+  button.textContent=game.trailer?'Ver tráiler':tutorial?'Ver tutorial':'Ver juego';
   button.setAttribute('aria-label',button.textContent+' · '+game.name);
   button.onclick=()=>showVideo(game,tutorial);
   actions.append(button);
@@ -263,6 +286,7 @@ for(const game of games){
  store.append(item);entries.push({game,item});
 }
 
+$('total').textContent=entries.length;
 modal.addEventListener('close',()=>{player.replaceChildren();playing=null});
 document.querySelectorAll('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
