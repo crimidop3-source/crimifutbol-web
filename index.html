@@ -154,6 +154,7 @@ iframe{width:100%;height:100%;border:0}
 @media(min-width:761px) and (max-width:1110px){#catalog{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .school-cover{position:relative;display:block;width:100%;overflow:hidden;padding:0;aspect-ratio:9/16;border:1px solid #a37853;border-radius:18px;background:#17111b;cursor:pointer;container-type:inline-size}
 .school-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.release-cover img{filter:none}.release-cover + .rec-actions{padding-top:10px}.release-cover:hover img{transform:scale(1.035)}.release-cover img{transition:transform .18s ease}
 .school-cover:hover img,.school-cover:focus-visible img{filter:none}
 .school-cover b{position:absolute;left:-9%;width:118%;top:30%;transform:rotate(-7deg);padding:4.1% 0;line-height:1.15;white-space:nowrap;font:1000 7.1cqw/1.16 "Arial Black",Arial,sans-serif!important;letter-spacing:.01em;background:linear-gradient(#ffdb67,#ffae24);color:#271827!important;text-shadow:0 1px #ffe1a6!important;box-shadow:0 4px 9px #220b00aa,inset 0 2px #fff4af,inset 0 -3px #cc640d}.school-cover b:before,.school-cover b:after{content:"";position:absolute;inset:5% 0 auto;height:10%;background:repeating-linear-gradient(120deg,#231a27 0 8px,transparent 8px 16px)}.school-cover b:after{top:auto;bottom:6%}
 .school-card .rec-actions{padding:8px 6px 12px;gap:7px}
@@ -253,16 +254,18 @@ function showVideo(g,tutorial){
 
 for(const game of games){
  const item=$('card').content.firstElementChild.cloneNode(true);
- const poster=item.querySelector('.poster'),index=games.indexOf(game)-1;
+ const poster=item.querySelector('.poster');
  if(game.trailer){
   item.classList.add('school-card');
   poster.className='school-cover';
   poster.innerHTML='<img src="assets/golup/school-rush.webp" alt="SCHOOL RUSH"><b>EN CONSTRUCCIÓN</b>';
   poster.setAttribute('aria-label','Ver tráiler de SCHOOL RUSH');
  }else{
- poster.querySelector('.name').textContent=game.name;
- const toy=poster.querySelector('.toy');
- toy.style.backgroundPosition=(index%4*100/3)+'% '+(index<4?0:100)+'%';
+ poster.className='school-cover release-cover';
+ const image=new Image();
+ image.alt=game.name;
+ image.src='assets/golup/portadas/'+game.name.replaceAll(' ','_')+'.webp';
+ poster.replaceChildren(image);
  poster.setAttribute('aria-label','Ver juego · '+game.name);
  }
  poster.onclick=()=>showVideo(game,false);
